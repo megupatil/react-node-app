@@ -5,17 +5,17 @@ resource "azurerm_storage_account" "main" {
   account_kind = "StorageV2"
   account_tier = "Standard"
   account_replication_type = var.storage_account_replication_type
-  allow_blob_public_access = true
+  allow_blob_public_access = false
 }
 
 resource "azurerm_storage_container" "staging" {
   name = "staging"
   storage_account_name = azurerm_storage_account.main.name
-  container_access_type = "blob"
+  container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "kafka" {
   name = "kafkastorage"
   storage_account_name = azurerm_storage_account.main.name
-  container_access_type = "blob"
+  container_access_type = "private"
 }
